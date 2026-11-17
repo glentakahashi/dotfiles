@@ -3,6 +3,12 @@
 model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 
+# auto mode (same as --approve-for-me): a reviewer model answers approval
+# prompts instead of me, with commands kept in the workspace-write sandbox
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+approvals_reviewer = "auto_review"
+
 [tui]
 # inline mode: output goes to tmux scrollback, so C-a y / copy-mode scrolling works
 alternate_screen = "never"
