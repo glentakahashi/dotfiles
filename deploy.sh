@@ -203,6 +203,32 @@ for l in ~/.* ~/.config/*/* ~/.local/bin/*; do
   [[ -L $l && ! -e $l && "$(readlink "$l")" == "$DOTFILES/"* ]] && rm "$l" && ok "removed stale link ${l/#$HOME/~}"
 done
 
+step "Claude Code / Codex config"
+# These apps write their own config files (plugin toggles, project trust, UI
+# state) and keep company-specific settings there too, so instead of a symlink
+# the tracked keys are deep-merged in (tracked wins) and everything else stays.
+# merge_config <tracked file> <live file>
+merge_config() {
+  local src=$1 dst=$2 tmp rc=0
+  tmp=$(mktemp)
+  case $src in
+    *.json)
+      if [[ -s $dst ]]; then jq -s '.[0] * .[1]' "$dst" "$src" > "$tmp" || rc=1
+      else jq . "$src" > "$tmp" || rc=1; fi
+      (( rc == 0 )) && [[ -s $dst ]] && [[ "$(jq -S . "$tmp")" == "$(jq -S . "$dst")" ]] && rc=10 ;;
+    *.toml) python3 -I "$DOTFILES/codex/merge-toml.py" "$src" "$dst" > "$tmp" || rc=$? ;;
+  esac
+  if (( rc == 10 )); then rm -f "$tmp"; ok "${dst/#$HOME/~} up to date"; return 0; fi
+  if (( rc != 0 )); then rm -f "$tmp"; warn "could not merge $src into $dst"; return; fi
+  mkdir -p "$(dirname "$dst")"
+  [[ -e $dst ]] && cp "$dst" "$dst.bak.$STAMP"
+  mv "$tmp" "$dst" && ok "merged ${src#$DOTFILES/} into ${dst/#$HOME/~}"
+}
+if [[ $SYSTEM != windows ]]; then
+  command -v claude >/dev/null && merge_config "$DOTFILES/claude/settings.json" ~/.claude/settings.json
+  command -v codex  >/dev/null && merge_config "$DOTFILES/codex/config.toml"    ~/.codex/config.toml
+fi
+
 step "Local override files"
 for f in ~/.zshrc.local ~/.tmux.local.conf ~/.vimrc.local; do
   [[ $SYSTEM == windows && $f != *vimrc* ]] && continue

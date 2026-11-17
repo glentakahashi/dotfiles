@@ -21,6 +21,7 @@ git clone https://github.com/glentakahashi/dotfiles.git ~/projects/dotfiles   # 
 - **Debian/Ubuntu/WSL**: `apt-get update` + installs the same tools, plus fzf and delta from `binaries.lock` (the packaged fzf is too old for the key bindings; delta isn't packaged before Debian 13), and makes zsh the login shell. Tested on Debian 12/13 and Ubuntu 22.04/24.04 (containers)
 - **Git Bash**: links `vimrc`, the vim plugins, git and ripgrep config (copies them if symlinks aren't enabled; re-run after pulling)
 - symlinks the dotfiles into `~` (real files get backed up to `*.bak.<timestamp>`; links to files since deleted from the repo are removed)
+- merges `claude/settings.json` and `codex/config.toml` into `~/.claude/settings.json` / `~/.codex/config.toml`: the tracked keys win, everything else (company-specific auto-mode rules, project trust, MCP servers, state the apps write) stays local. Changes made in the apps' own UI to tracked keys get reverted on the next deploy, so make those in the repo
 - makes `~/.gitconfig` include `gitconfig` (machine-specific git settings stay in `~/.gitconfig`), plus `gitconfig.modern` when git is new enough for it
 - checks out third-party zsh/tmux/vim plugins at the commits in `plugins.lock`. vim plugins are plain vim packages (`~/.vim/pack/plugins/start`), no plugin manager
 
@@ -59,6 +60,8 @@ Nothing unreviewed gets downloaded and run:
 | `git/ignore` | global gitignore (`~/.config/git/ignore`), also read by rg and fd |
 | `ripgreprc` | rg defaults |
 | `config/direnv/direnv.toml` | direnv: keep "loading"/"using devbox", hide the env-var diff |
+| `claude/settings.json` | Claude Code: auto mode, vim editor, done/notification sounds, plugins |
+| `codex/config.toml` | Codex: model, effort, inline (no alt-screen) TUI; `merge-toml.py` does the merge |
 | `cursor/` | Cursor settings, keybindings, extensions (`cursor/extensions.sh export` after adding some) |
 
 ## Cheat sheet

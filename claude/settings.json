@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Glass.aiff 2>/dev/null || true",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "msg=$(jq -r \".message // \\\"Claude needs your input\\\"\"); osascript -e \"on run argv\" -e \"display notification (item 1 of argv) with title \\\"Claude Code\\\" sound name \\\"Ping\\\"\" -e \"end run\" \"$msg\" 2>/dev/null || true",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "slack@claude-plugins-official": true,
+    "github@claude-plugins-official": false,
+    "security-guidance@claude-plugins-official": true,
+    "figma@claude-plugins-official": true
+  },
+  "editorMode": "vim"
+}

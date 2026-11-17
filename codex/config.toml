@@ -1,0 +1,8 @@
+# Merged into ~/.codex/config.toml by deploy.sh: these keys win, everything else
+# in that file (project trust, MCP servers, UI state codex writes) is left alone.
+model = "gpt-6.1-terra"
+model_reasoning_effort = "high"
+
+[tui]
+# inline mode: output goes to tmux scrollback, so C-a y / copy-mode scrolling works
+alternate_screen = "never"
