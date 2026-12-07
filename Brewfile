@@ -8,6 +8,7 @@ brew "fd"
 brew "bat"
 brew "zoxide"
 brew "jq"
+brew "node"   # Claude Code codex plugin
 brew "yq"
 brew "git-delta"     # git pager / add -p highlighting (gitconfig falls back to less without it)
 brew "coreutils"     # GNU ls/dircolors (darwin/zshrc.system puts gnubin first)

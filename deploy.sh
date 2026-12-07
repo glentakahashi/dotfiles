@@ -162,10 +162,10 @@ if (( DO_BREW )); then
       # fzf, delta and zoxide come from binaries.lock (the packaged ones are too old / missing)
       as_root apt-get update -qq &&
       as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
-        zsh git curl ca-certificates tmux vim ripgrep fd-find bat zoxide jq lsof direnv \
+        zsh git curl ca-certificates tmux vim ripgrep fd-find bat zoxide jq lsof direnv nodejs \
         && ok "apt" || warn "apt install had failures"
     else
-      warn "no apt: install zsh git curl tmux vim ripgrep fd bat zoxide jq yourself"
+      warn "no apt: install zsh git curl tmux vim ripgrep fd bat zoxide jq nodejs yourself"
     fi
     step "Pinned binaries (binaries.lock)"
     install_binaries
@@ -227,6 +227,11 @@ merge_config() {
 if [[ $SYSTEM != windows ]]; then
   command -v claude >/dev/null && merge_config "$DOTFILES/claude/settings.json" ~/.claude/settings.json
   command -v codex  >/dev/null && merge_config "$DOTFILES/codex/config.toml"    ~/.codex/config.toml
+  # plugins enabled in claude/settings.json get installed on first launch; do it now
+  if command -v claude >/dev/null && ! claude plugin list 2>/dev/null | grep -q 'codex@openai-codex'; then
+    claude plugin install codex@openai-codex >/dev/null 2>&1 && ok "installed Claude plugin codex@openai-codex" \
+      || warn "could not install Claude plugin codex@openai-codex"
+  fi
 fi
 
 step "Local override files"

@@ -28,7 +28,16 @@
   },
   "enabledPlugins": {
     "security-guidance@claude-plugins-official": true,
-    "github@claude-plugins-official": true
+    "github@claude-plugins-official": true,
+    "codex@openai-codex": true
   },
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "extraKnownMarketplaces": {
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
+    }
+  }
 }

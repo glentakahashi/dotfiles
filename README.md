@@ -60,7 +60,7 @@ Nothing unreviewed gets downloaded and run:
 | `git/ignore` | global gitignore (`~/.config/git/ignore`), also read by rg and fd |
 | `ripgreprc` | rg defaults |
 | `config/direnv/direnv.toml` | direnv: keep "loading"/"using devbox", hide the env-var diff |
-| `claude/settings.json` | Claude Code: auto mode, vim editor, done/notification sounds, plugins |
+| `claude/settings.json` | Claude Code: auto mode, vim editor, done/notification sounds, plugins (incl. OpenAI's codex plugin: `/codex:review`, `/codex:rescue`...; needs node) |
 | `codex/config.toml` | Codex: model, effort, inline (no alt-screen) TUI; `merge-toml.py` does the merge |
 | `cursor/` | Cursor settings, keybindings, extensions (`cursor/extensions.sh export` after adding some) |
 
