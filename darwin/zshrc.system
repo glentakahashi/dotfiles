@@ -12,6 +12,9 @@ JAVA_HOME=$(/usr/libexec/java_home 2>/dev/null) && export JAVA_HOME || unset JAV
 export PATH=/opt/homebrew/bin:/opt/homebrew/opt/coreutils/libexec/gnubin:/usr/local/bin:/usr/local/sbin:/usr/bin:~/bin:/usr/local/lib64:$PATH
 export MANPATH="/opt/homebrew/opt/coreutils/libexec/gnuman:$MANPATH"
 
+# clickable file paths in git diffs (iTerm + brew tmux/less understand OSC 8; see gitconfig)
+export DELTA_FEATURES=+hyperlinks
+
 #mac needs overrides to use colors
 # `auto`, not `always`: always leaks escape codes into pipes (`grep x | xargs ...`)
 test -e ~/.dircolors && eval `dircolors -b ~/.dircolors`

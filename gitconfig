@@ -15,7 +15,12 @@
   navigate = true          # n / N jump between files in the pager
   line-numbers = true
   syntax-theme = Solarized (dark)
-  hyperlinks = true        # file paths are clickable in iTerm
+
+# Clickable file paths (OSC 8). Opt-in: needs less >= 566 and, inside tmux,
+# tmux >= 3.4; older ones print the escape codes as garbage on every line.
+# Enabled with DELTA_FEATURES=+hyperlinks (darwin/zshrc.system).
+[delta "hyperlinks"]
+  hyperlinks = true
 
 [color]
   diff = auto
@@ -103,8 +108,3 @@
 
 [branch]
   sort = -committerdate
-
-# Work repos: hex.tech identity + fsmonitor (git status in hex: ~200ms -> ~45ms).
-# gitdir matches the main checkout and its worktrees.
-[includeIf "gitdir:~/projects/hex/"]
-  path = ~/projects/dotfiles/gitconfig.hex

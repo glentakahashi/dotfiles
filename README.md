@@ -56,7 +56,7 @@ Nothing unreviewed gets downloaded and run:
 | `bin/copy` | clipboard from anywhere: pbcopy / wl-copy / xclip / clip.exe, or OSC 52 over ssh |
 | `Brewfile`, `binaries.lock` | packages |
 | `plugins.lock` | pinned zsh/tmux/vim plugin commits |
-| `gitconfig`, `gitconfig.modern`, `gitconfig.hex` | git; settings needing git 2.35+; identity + fsmonitor for `~/projects/hex` |
+| `gitconfig`, `gitconfig.modern` | git; settings needing git 2.35+ (work identity / `includeIf` go in the machine's own `~/.gitconfig`) |
 | `git/ignore` | global gitignore (`~/.config/git/ignore`), also read by rg and fd |
 | `ripgreprc` | rg defaults |
 | `config/direnv/direnv.toml` | direnv: keep "loading"/"using devbox", hide the env-var diff |

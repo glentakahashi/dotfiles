@@ -3,7 +3,7 @@
 #   coach              full report for the last 30 days
 #   coach -d 90        look further back
 #   coach --claude     also ask `claude -p` for ideas. Sends only counts of command
-#                      names + plain subcommand words (`git status`, `hdev watch`)
+#                      names + plain subcommand words (`git status`, `npm run dev`)
 #                      and your alias names; never arguments, paths, URLs or values
 #
 # Shown automatically: a 3-4 line digest above the prompt, at most once every

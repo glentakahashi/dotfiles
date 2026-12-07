@@ -27,10 +27,8 @@
     ]
   },
   "enabledPlugins": {
-    "slack@claude-plugins-official": true,
-    "github@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
-    "figma@claude-plugins-official": true
+    "github@claude-plugins-official": true
   },
   "editorMode": "vim"
 }

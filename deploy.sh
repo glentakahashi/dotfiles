@@ -159,7 +159,7 @@ if (( DO_BREW )); then
   elif [[ $SYSTEM == linux-gnu ]]; then
     if command -v apt-get >/dev/null; then
       step "apt packages"
-      # fzf and delta come from binaries.lock (the packaged ones are too old / missing)
+      # fzf, delta and zoxide come from binaries.lock (the packaged ones are too old / missing)
       as_root apt-get update -qq &&
       as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
         zsh git curl ca-certificates tmux vim ripgrep fd-find bat zoxide jq lsof direnv \
@@ -315,7 +315,8 @@ link "$DOTFILES/dircolors.ansi-dark" ~/.dircolors
 
 # one-time on older machines: carry z.sh history over to zoxide
 if command -v zoxide >/dev/null && [[ -s ~/.z ]] && [[ -z "$(zoxide query -l 2>/dev/null | head -1)" ]]; then
-  zoxide import --from=z ~/.z && ok "imported ~/.z into zoxide (delete ~/.z when happy)"
+  # zoxide >= 0.10: `import z` (reads ~/.z); older: `import --from=z <path>`
+  { zoxide import z 2>/dev/null || zoxide import --from=z ~/.z; } && ok "imported ~/.z into zoxide (delete ~/.z when happy)"
 fi
 
 # init scripts are cached by zshrc's cached_eval; clear so they regenerate

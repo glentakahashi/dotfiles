@@ -406,7 +406,7 @@ fs() {
 }
 
 # --------------------------------------------------------------------------
-# Key bindings. Called from zshrc *after* `source ~/.fzf.zsh`, because
+# Key bindings. Called from zshrc *after* `fzf --zsh` is evaluated, because
 # `fzf --zsh` installs its own bindings and would otherwise clobber these.
 # --------------------------------------------------------------------------
 fzf_post_init() {

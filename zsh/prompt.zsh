@@ -9,7 +9,7 @@
 #   vcs_info + parse_git_dirty (2-3 git calls), and only once per prompt:
 #   switching vi modes no longer re-runs git.
 # - that call runs in the background: the prompt draws immediately and the git
-#   segment fills in when it's done (~20-50ms in a big repo like hex). In the
+#   segment fills in when it's done (~20-50ms in a big repo). In the
 #   same directory the previous git info shows until then, so nothing flickers.
 #   PROMPT_GIT_SYNC=1 in ~/.zshrc.local turns this off.
 # - dir truncation and the clock are pure zsh (no pwd/awk/tput/date forks).

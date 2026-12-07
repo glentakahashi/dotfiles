@@ -109,13 +109,6 @@ alias dcr='docker compose restart'
 alias dcl='docker compose logs -f --tail=200'
 alias dps='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}"'
 
-# hex dev server (from `coach`: typed ~350x)
-alias hw='hdev watch'
-alias hwl='hdev watch:local'
-alias hi='hdev install'
-alias hpi='hdev poetry install'
-alias rd='./scripts/run-dev.sh'
-
 # claude
 alias cl='claude'
 alias clr='claude --resume'
@@ -136,7 +129,7 @@ mkcd() { mkdir -p -- "$1" && cd -- "$1" }
 # ---------------------------------------------------------------------------
 source $DOTFILES/zsh/prompt.zsh
 
-# fzf: brew's fzf, falling back to the old ~/.fzf git checkout
+# fzf: brew's fzf on macOS, the binaries.lock one on Linux (needs 0.48+ for `fzf --zsh`)
 source ~/.zshrc.fzf
 cached_eval fzf fzf --zsh
 (( $+commands[fzf] && ! $+widgets[fzf-history-widget] )) &&
@@ -156,7 +149,6 @@ source $DOTFILES/zsh/kubectl_aliases.zsh   # vendored ahmetb/kubectl-aliases
 
 source $DOTFILES/zsh/coach.zsh   # `coach`: shortcut suggestions from your history
 
-[[ -d ~/projects/hex/bin ]] && path=(~/projects/hex/bin $path)
 path+=(~/.local/bin)                   # uv tools, claude, copy (Linux puts it first)
 [[ -d ${KREW_ROOT:-$HOME/.krew} ]] && export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 typeset -U path PATH                   # dedupe
@@ -182,7 +174,7 @@ fi
 
 # direnv last: it snapshots the environment when it loads a .envrc, so PATH
 # entries added after the hook (e.g. ~/.local/bin, where claude lives) went
-# missing inside direnv'd repos like hex.
+# missing inside direnv'd repos.
 (( $+commands[direnv] )) && cached_eval direnv direnv hook zsh
 
 prompt_fix_hook_order   # direnv etc. registered hooks after the prompt did
