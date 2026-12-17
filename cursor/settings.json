@@ -19,5 +19,36 @@
   "cursor.composer.queueMessageDefaultBehavior": "steer",
   // extensions are pinned in cursor/extensions.list; show updates, don't install them silently
   "extensions.autoUpdate": false,
-  "extensions.autoCheckUpdates": true
+  "extensions.autoCheckUpdates": true,
+
+  // --- perf: hex workspace has 39 folders + ~36 venvs; the new Python Environments
+  // extension re-probes poetry/pyenv/conda per folder and times out in a loop.
+  "python.useEnvironmentsExtension": false,
+  "python.testing.autoTestDiscoverOnSaveEnabled": false,
+  "python.experiments.enabled": false,
+
+  // --- perf: keep the file watcher / search out of nested worktrees and envs.
+  // .claude/worktrees holds full repo checkouts (200+ node_modules dirs) and
+  // was making FSEvents drop events and force full rescans.
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/.claude/worktrees/**": true,
+    "**/.devbox/**": true,
+    "**/.turbo/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.pytest_cache/**": true,
+    "**/__pycache__/**": true,
+    "**/dist/**": true,
+    "**/build/**": true
+  },
+  "search.exclude": {
+    "**/.claude/worktrees/**": true,
+    "**/.venv/**": true,
+    "**/.devbox/**": true,
+    "**/__pycache__/**": true
+  }
 }
